@@ -1,0 +1,17 @@
+{
+  "dependencies": [
+    {
+      "remotePackageReference": "pusher-websocket-swift",
+      "repositoryURL": "https://github.com/pusher/pusher-websocket-swift.git",
+      "requirementKind": "upToNextMajorVersion",
+      "requirementMinimumVersion": "10.1.10",
+      "products": [
+        {
+          "productName": "PusherSwift",
+          "frameworkName": "PusherSwift",
+          "linkage": "embedded"
+        }
+      ]
+    }
+  ]
+}

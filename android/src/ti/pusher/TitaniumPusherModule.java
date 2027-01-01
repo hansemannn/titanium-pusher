@@ -69,7 +69,15 @@ public class TitaniumPusherModule extends KrollModule
 			options.setChannelAuthorizer(authorizer);
 		}
 
-		options.setCluster("eu");
+		String host = proxyOptions != null ? proxyOptions.getString("host") : null;
+
+		if (host != null) {
+			options.setHost(host);
+			options.setWssPort(proxyOptions.optInt("port", 443));
+		} else {
+			options.setCluster(proxyOptions != null ? proxyOptions.optString("cluster", "eu") : "eu");
+		}
+
 		pusher = new Pusher(key, options);
 	}
 
