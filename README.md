@@ -14,7 +14,7 @@
 ## Requirements
 
 - Titanium SDK 13.0.0+
-- iOS: PusherSwift (`PusherSwift.xcframework` included)
+- iOS 15+: PusherSwift (built into the module)
 - Android: `com.pusher:pusher-java-client:2.4.4`
 
 ### Setup
@@ -40,6 +40,9 @@ Pusher.initialize({
   options: {
     authEndpoint: 'https://your.api/pusher/auth', // optional
     accessToken: '<ACCESS_TOKEN>', // optional
+    cluster: 'eu', // optional, default: 'eu'
+    host: 'pusher.example.com', // optional, for a Pusher-compatible server; replaces `cluster`
+    port: 443, // optional, only with `host`, default: 443
     headers: { 'X-Custom-Header': 'value' } // optional
   }
 });
@@ -47,7 +50,7 @@ Pusher.initialize({
 
 Notes:
 
-- The module uses TLS and is currently configured for the `eu` cluster.
+- The module always uses TLS.
 - `options` are only required for authenticated (private) channels.
 - The `Authorization` header is set from `accessToken` automatically.
 

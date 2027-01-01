@@ -27,12 +27,17 @@ class TiPusherModule: TiModule {
     guard let arguments = arguments, let params = arguments[0] as? [String: Any] else { return }
     guard let key = params["key"] as? String else { return }
     
+    let proxyOptions = params["options"] as? [String: Any]
+    let cluster = proxyOptions?["cluster"] as? String ?? "eu"
+    let host = (proxyOptions?["host"] as? String).map { PusherHost.host($0) } ?? .cluster(cluster)
+
     let options = PusherClientOptions(
-      host: .cluster("eu"),
+      host: host,
+      port: proxyOptions?["port"] as? Int,
       useTLS: true
     )
     
-    if let proxyOptions = params["options"] as? [String: Any] {
+    if let proxyOptions = proxyOptions {
       if let authEndpoint = proxyOptions["authEndpoint"] as? String,
          let accessToken = proxyOptions["accessToken"] as?  String {
         let headers = proxyOptions["headers"] as? [String: String]
