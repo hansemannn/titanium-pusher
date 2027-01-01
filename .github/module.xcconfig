@@ -1,3 +1,0 @@
-// Swift 6.3 (Xcode 26) can't verify the interface of NWWebSocket, a dependency of PusherSwift: its main class
-// has the same name as the module. Nothing uses that interface, so skip the check.
-OTHER_SWIFT_FLAGS = $(inherited) -no-verify-emitted-module-interface

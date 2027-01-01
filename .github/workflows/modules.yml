@@ -5,39 +5,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  pull-requests: write
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: ios
-            runner: macos-26
-          - platform: android
-            runner: ubuntu-latest
-    runs-on: ${{ matrix.runner }}
-    env:
-      # Applies to the Swift packages as well, unlike ios/titanium.xcconfig
-      XCODE_XCCONFIG_FILE: ${{ github.workspace }}/.github/module.xcconfig
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - uses: hansemannn/github-action-titanium-module-build@v1.0.0
-        with:
-          platform: ${{ matrix.platform }}
-
-  # Pull requests from forks are linked by module-links.yml
-  links:
-    needs: build
-    if: >-
-      always() && !cancelled() &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.actor != 'dependabot[bot]'
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: write
-    uses: hansemannn/github-action-titanium-module-build/.github/workflows/report.yml@v1.0.0
+  modules:
+    uses: hansemannn/github-action-titanium-module-build/.github/workflows/build.yml@v1.0.1
